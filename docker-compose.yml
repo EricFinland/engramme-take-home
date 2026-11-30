@@ -1,0 +1,57 @@
+# `docker compose up` starts everything. The harness's crash scenario SIGKILLs every container
+# without takehome.persistent=true (api and worker) and then runs `docker compose up -d`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: takehome
+    # auto_explain logs the plan of any statement slower than 1 s.
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB",
+              "-c", "shared_preload_libraries=auto_explain", "-c", "auto_explain.log_min_duration=1000"]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55432:5432"  # for the tools; not needed by the service
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+    labels:
+      takehome.persistent: "true"
+
+  memkit:
+    build: ./starter-kit
+    ports:
+      - "7070:7070"
+    labels:
+      takehome.persistent: "true"
+
+  api:
+    build: .
+    command: ["python", "-m", "service.api"]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://postgres:takehome@db:5432/postgres
+      REDELETE_POLICY: ${REDELETE_POLICY:-}  # empty: use takehome.json
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["python", "-m", "service.worker"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://postgres:takehome@db:5432/postgres
+      MEMKIT_URL: http://memkit:7070
+    depends_on:
+      db:
+        condition: service_healthy
+      memkit:
+        condition: service_started
+
+volumes:
+  db-data:

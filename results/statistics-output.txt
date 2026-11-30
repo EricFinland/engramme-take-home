@@ -1,0 +1,23 @@
+Closed form
+  n=   100: p95 baseline 1399.820520 ms, with duplicates 1399.686401 ms, improvement 0.134119 ms
+  n= 10000: p95 baseline 1399.998205 ms, with duplicates 1399.996858 ms, improvement 0.001346 ms
+              duplicated: 57.142857%
+          duplicate_wins: 9.183673%
+   wins_given_duplicated: 16.071429%
+  extra CPU per original: 128.571 ms if the loser runs on, 52.547 ms if it is cancelled (mean original: 225.0 ms)
+  improvement x n (tends to 262.5 * -ln(0.95) = 13.4645): n=10: 12.9538, n=100: 13.4119, n=1000: 13.4592, n=10000: 13.4640, n=100000: 13.4644
+  hedge start sweep, n=100: 0 ms -> 7.746, 50 ms -> 1.047, 100 ms -> 0.445, 150 ms -> 0.238, 200 ms -> 0.134, 250 ms -> 0.072, 300 ms -> 0.030
+
+Monte Carlo (common random numbers, 10 independent replications)
+  n=   100, 10 x 200,000 batches (2s):
+    p95 baseline 1399.820843 ms  [95% CI 1399.819795, 1399.821972]   exact 1399.820520
+    p95 hedged   1399.688018 ms  [95% CI 1399.686127, 1399.689935]   exact 1399.686401
+    improvement  0.132837 ms  [95% CI 0.131283, 0.134390]   exact 0.134119
+    duplicated 57.1424%, duplicate wins 9.1821% of originals, 16.0688% of duplicated
+  n= 10000, 10 x 50,000 batches (58s):
+    p95 baseline 1399.998185 ms  [95% CI 1399.998163, 1399.998209]   exact 1399.998205
+    p95 hedged   1399.996831 ms  [95% CI 1399.996790, 1399.996873]   exact 1399.996858
+    improvement  0.001353 ms  [95% CI 0.001307, 0.001399]   exact 0.001346
+    duplicated 57.1418%, duplicate wins 9.1836% of originals, 16.0717% of duplicated
+
+Single-request survival check, 20,000,000 draws: max |empirical - exact| = 1.72e-04 (sampling error is about 2e-04)

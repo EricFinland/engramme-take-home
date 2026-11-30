@@ -1,0 +1,70 @@
+200,000 events for 500 users generated
+  24,169/200,000 sent, 1612 events/s
+  49,141/200,000 sent, 1638 events/s
+  74,395/200,000 sent, 1653 events/s
+  100,192/200,000 sent, 1670 events/s
+  125,305/200,000 sent, 1671 events/s
+  150,650/200,000 sent, 1674 events/s
+  176,219/200,000 sent, 1678 events/s
+
+ingest: 200,000 events in 119s = 1681 events/s (p50 18.7 ms, p95 22.0 ms, p99 25.7 ms)
+  +30s: 186,046 items and 3,079 topics still to derive
+  +60s: 183,209 items and 3,267 topics still to derive
+  +90s: 180,486 items and 3,193 topics still to derive
+  +120s: 177,678 items and 3,154 topics still to derive
+  +150s: 174,782 items and 3,193 topics still to derive
+  +180s: 171,723 items and 3,231 topics still to derive
+  +210s: 168,617 items and 3,250 topics still to derive
+  +240s: 165,472 items and 2,953 topics still to derive
+  +270s: 162,178 items and 2,971 topics still to derive
+  +300s: 158,841 items and 3,113 topics still to derive
+  +330s: 155,465 items and 3,254 topics still to derive
+  +360s: 152,054 items and 2,902 topics still to derive
+  +390s: 148,609 items and 3,065 topics still to derive
+  +420s: 145,161 items and 3,218 topics still to derive
+  +450s: 141,682 items and 2,925 topics still to derive
+  +480s: 138,153 items and 3,113 topics still to derive
+  +510s: 134,653 items and 3,023 topics still to derive
+  +540s: 131,154 items and 3,019 topics still to derive
+  +570s: 127,634 items and 3,214 topics still to derive
+  +600s: 124,143 items and 2,891 topics still to derive
+  +630s: 120,648 items and 3,088 topics still to derive
+  +660s: 117,113 items and 3,254 topics still to derive
+  +690s: 113,582 items and 2,940 topics still to derive
+  +720s: 110,027 items and 3,169 topics still to derive
+  +750s: 106,517 items and 2,927 topics still to derive
+  +780s: 103,023 items and 3,069 topics still to derive
+  +810s: 99,460 items and 3,190 topics still to derive
+  +840s: 95,917 items and 3,020 topics still to derive
+  +870s: 92,379 items and 3,237 topics still to derive
+  +900s: 88,867 items and 2,957 topics still to derive
+  +930s: 85,304 items and 3,087 topics still to derive
+  +960s: 81,763 items and 2,995 topics still to derive
+  +990s: 78,219 items and 3,035 topics still to derive
+  +1020s: 74,680 items and 3,208 topics still to derive
+  +1051s: 71,153 items and 2,948 topics still to derive
+  +1081s: 67,645 items and 3,144 topics still to derive
+  +1111s: 64,064 items and 2,857 topics still to derive
+  +1141s: 60,500 items and 3,071 topics still to derive
+  +1171s: 56,952 items and 3,219 topics still to derive
+  +1201s: 53,369 items and 3,014 topics still to derive
+  +1231s: 49,832 items and 3,171 topics still to derive
+  +1261s: 46,264 items and 2,916 topics still to derive
+  +1291s: 42,693 items and 3,112 topics still to derive
+  +1321s: 39,129 items and 2,851 topics still to derive
+  +1351s: 35,549 items and 3,047 topics still to derive
+  +1381s: 31,945 items and 3,007 topics still to derive
+  +1411s: 28,337 items and 3,046 topics still to derive
+  +1441s: 24,742 items and 2,858 topics still to derive
+  +1471s: 21,188 items and 3,057 topics still to derive
+  +1501s: 17,609 items and 2,876 topics still to derive
+  +1531s: 14,030 items and 2,749 topics still to derive
+  +1561s: 10,491 items and 2,710 topics still to derive
+  +1591s: 6,876 items and 2,445 topics still to derive
+  +1621s: 3,303 items and 2,125 topics still to derive
+  +1651s: 0 items and 0 topics still to derive
+fully derived 1770s after the first event
+database: 24,000 atomic memories, 4,000 summaries, 559,057 lineage edges, 256 MB
+recall during ingest: 30,427 requests, p50 3.6 ms, p95 4.5 ms, p99 5.1 ms
+recall while deriving: 218,829 requests, p50 4.5 ms, p95 6.0 ms, p99 6.9 ms
+recall fully derived: 7,907 requests, p50 5.0 ms, p95 6.4 ms, p99 7.3 ms

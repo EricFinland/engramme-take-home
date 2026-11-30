@@ -1,0 +1,79 @@
+hard mode, seed 961014, redelete_policy permanent
+
+running dupes ...
+
+PASS  dupes
+      converged after duplicate deliveries: 21.9s
+      duration: 27.2s
+      events sent: 9146
+      sidecar extract completed: 2971
+      sidecar consolidate completed: 122
+      sidecar rate limited: 0
+      sidecar transient failures: 54
+      sidecar invalid requests: 0
+
+running reorder ...
+
+PASS  reorder
+      converged after out-of-order versions: 12.2s
+      duration: 20.6s
+      events sent: 8885
+      sidecar extract completed: 2063
+      sidecar consolidate completed: 101
+      sidecar rate limited: 0
+      sidecar transient failures: 42
+      sidecar invalid requests: 0
+
+running backfill ...
+
+PASS  backfill
+      live events recallable, p95: 0.56s
+      converged after backfill: 123.2s
+      duration: 145.2s
+      events sent: 20040
+      sidecar extract completed: 16717
+      sidecar consolidate completed: 18
+      sidecar rate limited: 0
+      sidecar transient failures: 328
+      sidecar invalid requests: 0
+
+running race ...
+
+PASS  race
+      converged after first versions: 3.4s
+      converged after racing edits and deletes: 1.2s
+      duration: 5.3s
+      events sent: 956
+      sidecar extract completed: 357
+      sidecar consolidate completed: 36
+      sidecar rate limited: 0
+      sidecar transient failures: 5
+      sidecar invalid requests: 0
+
+running disconnect-backfill ...
+
+PASS  disconnect-backfill
+      converged while disconnected: 9.4s
+      converged after reconnect: 1.1s
+      duration: 13.2s
+      events sent: 3260
+      sidecar extract completed: 1424
+      sidecar consolidate completed: 11
+      sidecar rate limited: 0
+      sidecar transient failures: 25
+      sidecar invalid requests: 0
+
+running crash-backfill ...
+
+PASS  crash-backfill
+      kills: 8
+      converged after crashes: 0.1s
+      duration: 45.4s
+      events sent: 2900
+      sidecar extract completed: 2281
+      sidecar consolidate completed: 20
+      sidecar rate limited: 0
+      sidecar transient failures: 44
+      sidecar invalid requests: 0
+
+6/6 hard scenarios passed (seed 961014)

@@ -1,0 +1,66 @@
+hard mode, seed 320662, redelete_policy newer_version_restores
+
+running race ...
+
+PASS  race
+      converged after first versions: 3.4s
+      converged after racing edits and deletes: 1.2s
+      duration: 5.3s
+      events sent: 956
+      sidecar extract completed: 431
+      sidecar consolidate completed: 35
+      sidecar rate limited: 0
+      sidecar transient failures: 9
+      sidecar invalid requests: 0
+
+running disconnect-backfill ...
+
+PASS  disconnect-backfill
+      converged while disconnected: 9.3s
+      converged after reconnect: 2.1s
+      duration: 13.9s
+      events sent: 3260
+      sidecar extract completed: 1416
+      sidecar consolidate completed: 12
+      sidecar rate limited: 0
+      sidecar transient failures: 26
+      sidecar invalid requests: 0
+
+running dupes ...
+
+PASS  dupes
+      converged after duplicate deliveries: 22.8s
+      duration: 28.1s
+      events sent: 9092
+      sidecar extract completed: 2975
+      sidecar consolidate completed: 126
+      sidecar rate limited: 0
+      sidecar transient failures: 59
+      sidecar invalid requests: 0
+
+running reorder ...
+
+PASS  reorder
+      converged after out-of-order versions: 12.5s
+      duration: 17.9s
+      events sent: 8908
+      sidecar extract completed: 1922
+      sidecar consolidate completed: 102
+      sidecar rate limited: 0
+      sidecar transient failures: 38
+      sidecar invalid requests: 0
+
+running crash-backfill ...
+
+PASS  crash-backfill
+      kills: 8
+      converged after crashes: 0.1s
+      duration: 45.1s
+      events sent: 2900
+      sidecar extract completed: 2256
+      sidecar consolidate completed: 24
+      sidecar rate limited: 0
+      sidecar transient failures: 41
+      sidecar invalid requests: 0
+
+5/5 hard scenarios passed (seed 320662)

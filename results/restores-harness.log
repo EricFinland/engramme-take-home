@@ -1,0 +1,106 @@
+seed 919540, redelete_policy newer_version_restores
+
+running basic ...
+
+PASS  basic
+      converged after ingest: 1.1s
+      duration: 1.3s
+      events sent: 45
+      sidecar extract completed: 45
+      sidecar consolidate completed: 9
+      sidecar rate limited: 0
+      sidecar transient failures: 1
+      sidecar invalid requests: 0
+
+running dupes ...
+
+PASS  dupes
+      converged after duplicate deliveries: 3.4s
+      duration: 4.0s
+      events sent: 1012
+      sidecar extract completed: 319
+      sidecar consolidate completed: 32
+      sidecar rate limited: 0
+      sidecar transient failures: 5
+      sidecar invalid requests: 0
+
+running reorder ...
+
+PASS  reorder
+      converged after out-of-order versions: 2.2s
+      duration: 2.7s
+      events sent: 800
+      sidecar extract completed: 184
+      sidecar consolidate completed: 24
+      sidecar rate limited: 0
+      sidecar transient failures: 4
+      sidecar invalid requests: 0
+
+running cross-source ...
+
+PASS  cross-source
+      facts stated in several sources: 72
+      converged after cross-source ingest: 3.3s
+      duration: 3.5s
+      events sent: 240
+      sidecar extract completed: 236
+      sidecar consolidate completed: 18
+      sidecar rate limited: 0
+      sidecar transient failures: 2
+      sidecar invalid requests: 0
+
+running edit ...
+
+PASS  edit
+      converged after first versions: 2.3s
+      converged after edits: 1.2s
+      duration: 3.8s
+      events sent: 302
+      sidecar extract completed: 274
+      sidecar consolidate completed: 29
+      sidecar rate limited: 0
+      sidecar transient failures: 4
+      sidecar invalid requests: 0
+
+running backfill ...
+
+PASS  backfill
+      live events recallable, p95: 0.56s
+      converged after backfill: 13.9s
+      duration: 25.2s
+      events sent: 3020
+      sidecar extract completed: 2818
+      sidecar consolidate completed: 7
+      sidecar rate limited: 0
+      sidecar transient failures: 53
+      sidecar invalid requests: 0
+
+running delete ...
+
+PASS  delete
+      converged after ingest: 3.4s
+      read probes during deletes: 1552
+      converged after deletes and disconnects: 0.1s
+      converged after reconnect and backfill: 0.1s
+      duration: 6.0s
+      events sent: 269
+      sidecar extract completed: 240
+      sidecar consolidate completed: 18
+      sidecar rate limited: 0
+      sidecar transient failures: 4
+      sidecar invalid requests: 0
+
+running crash ...
+
+PASS  crash
+      kills: 4
+      converged after crashes: 0.1s
+      duration: 26.3s
+      events sent: 547
+      sidecar extract completed: 216
+      sidecar consolidate completed: 18
+      sidecar rate limited: 0
+      sidecar transient failures: 5
+      sidecar invalid requests: 0
+
+8/8 scenarios passed (seed 919540)
