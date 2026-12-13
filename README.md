@@ -1,6 +1,6 @@
 # Engramme take-home: memory service
 
-**Video walkthrough:** VIDEO_LINK
+**Video walkthrough:** [demo video (Google Drive)](https://drive.google.com/file/d/1QIo9TWjAnR17zCu9UkFh6nfeF2jbLUwC/view?usp=sharing)
 
 A service that turns source items into atomic and summary memories and keeps them accurate while items are retried, reordered, edited, deleted, disconnected, backfilled, and while its processes are being `kill -9`ed. Part 2 (statistics) is in [STATISTICS.md](STATISTICS.md).
 
